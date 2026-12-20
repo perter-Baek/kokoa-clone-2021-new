@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루프랩스 본부 현황</title>
+<meta name="claude:search" content="스타트업 프로젝트의 진행 현황 대시보드입니다. 단계별 일정 막대, 대표가 결정할 일, 막힌 일, 이번 주 할 일 체크리스트와 첫 앱 설계 요약, 조직표, 월 비용을 한 페이지에 보여 줍니다. 짙은 남색 띠와 흰 패널, 자홍색 강조로 된 휴대폰용 상황판입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#101b3d);--ink:light-dark(#0b1f4b,#e8ecf6);--mute:light-dark(#4a5a80,#a7b3d1);--band:#0b1f4b;--acc:#e0115f;--line:light-dark(#d5dbe8,#24315a);--ok:light-dark(#1d7a4f,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:28px 0 32px}
+header p{margin:6px 0 0;color:#c9d3ee}
+.phase{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
+.phase div{background:#1c3170;border-radius:6px;padding:10px 8px;font-size:13px;line-height:1.3}
+.phase div.on{background:var(--acc)}
+.phase b{display:block;font-size:15px}
+.scroll{overflow-x:auto}
+nav{display:flex;gap:16px;padding:12px 16px;max-width:1240px;margin:0 auto;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);font-weight:600;text-decoration:none;flex:none}
+main{display:grid;gap:16px;padding:8px 16px 40px;max-width:1240px;margin:0 auto}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.dec li,.blk li{margin-bottom:10px}
+.dec li::marker{color:var(--acc);font-weight:700}
+.alert{border-left:4px solid var(--acc)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar{background:var(--line);border-radius:4px;height:26px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--band);border-radius:4px;display:flex;align-items:center;padding:0 8px;color:#fff;font-style:normal;font-size:12px;white-space:nowrap;overflow:hidden}
+:root[data-theme=dark] .bar i{background:#3a5bc7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#3a5bc7}}
+.bar i.now{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.who{font-weight:600;white-space:nowrap}
+.done{color:var(--ok);font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.phase div{font-size:11px;padding:8px 5px}.phase b{font-size:13px}.row{grid-template-columns:6.5em minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>0단계 진행 중, 1월 말 출시 목표</h1>
+<p>루프랩스 본부 현황 · 2026년 12월 20일 기준 · 총괄본부장 Claude 작성</p>
+<div class="phase">
+<div class="on"><b>0 창업·기획</b>~12/23</div>
+<div><b>1 MVP 개발</b>12/24~1/3</div>
+<div><b>2 테스트</b>1월 중</div>
+<div><b>3 출시</b>1월 말</div>
+<div><b>4 확장</b>2월~</div>
+</div>
+</div></header>
+<div class="scroll"><nav><a href="#decide">결정 필요</a><a href="#todo">이번 주 할 일</a><a href="#timeline">일정</a><a href="#mvp">MVP 설계</a><a href="#org">조직</a><a href="#cost">비용</a></nav></div>
+<main>
+<div class="two">
+<section id="decide" class="alert">
+<h2>대표님 결정 필요</h2>
+<ol class="dec">
+<li><b>이름 확정:</b> 회사 "루프랩스", 음식 앱 "루프키친"으로 갈까요? (남김없이 → 루프키친 변경이 맞는지)</li>
+<li><b>MVP 설계서 승인:</b> 아래 "MVP 설계" 범위와 질문 3개에 답해 주세요.</li>
+<li><b>구글 캘린더 연결:</b> 연결되면 할 일을 빈 시간에 자동 배치합니다.</li>
+</ol>
+</section>
+<section class="alert">
+<h2>막힌 일과 해결 방법</h2>
+<ul class="blk">
+<li><b>GitHub 저장 실패(권한 403):</b> Claude가 GitHub에 쓸 권한이 없습니다. claude.ai/connect-github 에서 GitHub를 다시 연결하고, Claude GitHub App 설치 화면에서 저장소 접근을 허용해 주세요. 문서는 일단 작업 공간에 저장해 두었고, 핵심 내용은 이 페이지에 담았습니다.</li>
+<li><b>새 저장소 없음:</b> 위 연결 후 생성 화면에서 버튼만 누르시면 됩니다.</li>
+<li><b>캘린더 미연결:</b> 일정 자동 입력 대기 중입니다.</li>
+</ul>
+</section>
+</div>
+
+<section id="todo">
+<h2>이번 주 할 일</h2>
+<table class="stack">
+<thead><tr><th>누가</th><th>할 일</th><th>어디서, 어떻게</th><th>시간</th></tr></thead>
+<tbody id="todoRows"></tbody>
+</table>
+<p class="small">D-U-N-S 번호가 나오면: 구글 플레이 조직 계정(25달러, 1시간), 애플 조직 계정(연 99달러, 1시간), Expo·Supabase 가입(GitHub로 로그인, 10분).</p>
+</section>
+
+<section id="timeline">
+<h2>일정 (12/21 ~ 2월 말)</h2>
+<div class="rows" id="tl"></div>
+<p class="small">계정 승인 대기는 조절할 수 없어 유연하게 운영합니다. 조직 개발자 계정이면 구글의 14일 비공개 테스트 의무가 없을 가능성이 큽니다(가입 시 확인).</p>
+</section>
+
+<section id="mvp">
+<h2>루프키친 MVP 설계 (승인 대기)</h2>
+<div class="two">
+<div>
+<p><b>목표:</b> 메뉴와 인분을 고르면 버리는 재료 없이 3~4일을 먹는 장보기 목록과 식단.</p>
+<p><b>포함:</b> 가구 설정(1~6인) · 오늘·계절 추천 · 플래너(남은 재료 활용 메뉴) · 재료 보관·소분·유통기한 · 냉장고 재고 · 영양 리포트(탄단지, 나트륨, 기초대사량 대비) · 구매 링크 자리</p>
+<p><b>제외(다음 단계):</b> 로그인·동기화, 삼성헬스·애플 건강, 광고·구독 결제, 실시간 가격</p>
+<p><b>데이터:</b> 메뉴 40개, 재료 120개. 영양은 식약처 DB 기준, 레시피는 직접 작성.</p>
+</div>
+<div>
+<p><b>대표님 확인 질문</b></p>
+<ol>
+<li>시드 메뉴 40개, 한식 집밥 위주로 충분한가요?</li>
+<li>기본양념(간장·소금·설탕·식용유 등)은 집에 있다고 가정해도 될까요?</li>
+<li>기간 기본값 2일 → 결과 3~4일, 맞나요?</li>
+</ol>
+<p><b>완료 기준:</b> 김치찌개 2인분 예시에서 남는 두부·돼지고기·대파가 추가 메뉴로 80% 이상 소진.</p>
+</div>
+</div>
+</section>
+
+<div class="two">
+<section id="org">
+<h2>조직 (부서별 지침서 작성 완료)</h2>
+<table><thead><tr><th>부서</th><th>투입</th></tr></thead><tbody id="orgRows"></tbody></table>
+</section>
+<section id="cost">
+<h2>월 비용</h2>
+<table class="stack"><thead><tr><th>항목</th><th>금액</th><th>시작</th></tr></thead><tbody id="costRows"></tbody></table>
+<p class="small">집 컴퓨터는 켜 둘 필요가 없습니다(클라우드 운영, 전기료 0원).</p>
+</section>
+</div>
+
+<section>
+<h2>오늘 AI가 한 일</h2>
+<ul>
+<li class="done">회사 핸드북, 인수인계 문서(STATUS), 효율 규칙 작성</li>
+<li class="done">부서 11개 지침서 작성 (비서실 ~ 재무·운영팀)</li>
+<li class="done">로드맵, 결정 기록 2건, 비용 장부, 대표·배우자 체크리스트 작성</li>
+<li class="done">루프키친 MVP 설계서 초안, 라이프 RPG 구상 메모</li>
+<li>GitHub 저장은 권한 문제로 대기 (위 "막힌 일" 참고)</li>
+</ul>
+</section>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todo=[
+['대표','GitHub 다시 연결','claude.ai/connect-github → GitHub 로그인 → Claude 앱 설치 화면에서 저장소 접근 허용','10분'],
+['대표','새 저장소 생성','Claude가 띄운 화면에서 이름 looplabs, 비공개 그대로 → 생성','2분'],
+['대표','구글 캘린더 연결','claude.ai → 프로필 → 설정 → 커넥터 → Google Calendar → 연결 → 허용','10분'],
+['대표','휴대폰 알림','Claude 앱·GitHub 앱 설치, 로그인, 알림 허용','15분'],
+['대표','상표 검색','kipris.or.kr → 상표 → 루프랩스·루프키친·Loop Kitchen·Loop Labs 검색 → 캡처 전달','20분'],
+['배우자','사업자 등록','hometax.go.kr → 신청/제출 → 사업자등록 신청(개인), 업종: 응용 소프트웨어 개발 및 공급업','30~60분'],
+['배우자','D-U-N-S 신청','사업자등록증 발급 후 애플 개발자 사이트의 D-U-N-S 조회·신청 페이지 (무료)','20분']
+];
+document.getElementById('todoRows').innerHTML=todo.map(r=>`<tr><td class="who">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const span=72; // 12/21 ~ 3/2
+const tl=[['창업·기획',0,3,1],['MVP 개발',3,14,0],['계정 개설',4,25,0],['테스트·수정',14,25,0],['출시 심사',29,12,0],['확장 기능',42,30,0]];
+document.getElementById('tl').innerHTML=tl.map(([n,s,d,now])=>`<div class="row"><span>${esc(n)}</span><div class="bar"><i class="${now?'now':''}" style="left:${s/span*100}%;width:${d/span*100}%"></i></div></div>`).join('')+
+`<div class="row small"><span></span><div style="display:flex;justify-content:space-between"><span>12/21</span><span>1/1</span><span>1/31</span><span>3/2</span></div></div>`;
+const org=[['비서실 · 효율·품질관리실','상시'],['기획·데이터부 · 디자인부','0~1단계'],['개발부 · 공통플랫폼부','1단계~'],['인프라·연결부','0단계~'],['계정·보안부 · 출시·최적화부','2~3단계'],['사업·수익부 · 법무·IP부','수시'],['재무·운영팀','월 1회']];
+document.getElementById('orgRows').innerHTML=org.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+const cost=[['Claude 요금제','대표 요금제','사용 중'],['구글 플레이','25달러 1회','계정 개설 시'],['애플 개발자','연 99달러','계정 개설 시'],['Supabase','0 → 월 약 25달러','2월'],['Expo 빌드','0 (필요 시 유료)','1월'],['도메인','연 약 2만 원','출시 전']];
+document.getElementById('costRows').innerHTML=cost.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
